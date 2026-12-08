@@ -1,20 +1,37 @@
 import pygame
+from pathlib import Path
 
 # pygame setup
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+screen = pygame.display.set_mode((720, 720))
 clock = pygame.time.Clock()
 running = True
 dt = 0
 
-player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
+BASE = Path(__file__).parent
 
-# image du joueur : un carré rouge avec une flèche jaune qui pointe vers le haut
-player_img = pygame.Surface((80, 80), pygame.SRCALPHA)
+TAILLE_CASE = 80
+COULEUR_FOND = (240, 240, 240)
+COULEUR_LIGNE = (160, 160, 160)
+
+background = pygame.Surface(screen.get_size())
+background.fill(COULEUR_FOND)
+largeur, hauteur = screen.get_size()
+
+for x in range(0, largeur + 1, TAILLE_CASE):    # lignes verticales
+    pygame.draw.line(background, COULEUR_LIGNE, (x, 0), (x, hauteur), 2)
+for y in range(0, hauteur + 1, TAILLE_CASE):    #
+    pygame.draw.line(background, COULEUR_LIGNE, (0, y), (largeur, y), 2)
+
+meow = pygame.mixer.Sound(BASE / "sounds" / "scratch-cat-meow.mp3")
+
+player_pos = pygame.Vector2(largeur / 2, hauteur / 2)
+
+player_img = pygame.Surface((TAILLE_CASE, TAILLE_CASE), pygame.SRCALPHA)
 player_img.fill("red")
 pygame.draw.polygon(player_img, "yellow", [(40, 5), (20, 35), (60, 35)])
 
-angle = 0  # angle actuel en degrés
+angle = 0
 
 while running:
     # poll for events
@@ -24,20 +41,20 @@ while running:
         # rotation : une seule fois par appui sur R
         if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
             angle = (angle + 90) % 360  # +90 = vers la gauche
+            meow.play()
 
-    # fill the screen with a color to wipe away anything from last frame
-    screen.fill("purple")
+    screen.blit(background, (0, 0))
 
     rotated = pygame.transform.rotate(player_img, angle)
     rect = rotated.get_rect(center=player_pos)
     screen.blit(rotated, rect)
 
     keys = pygame.key.get_pressed()
-    if keys[pygame.K_w]:
+    if keys[pygame.K_z]:
         player_pos.y -= 300 * dt
     if keys[pygame.K_s]:
         player_pos.y += 300 * dt
-    if keys[pygame.K_a]:
+    if keys[pygame.K_q]:
         player_pos.x -= 300 * dt
     if keys[pygame.K_d]:
         player_pos.x += 300 * dt
