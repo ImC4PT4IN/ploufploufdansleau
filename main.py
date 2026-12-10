@@ -1,13 +1,13 @@
 import pygame
 from pathlib import Path
-
+import random
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((720, 720))
 clock = pygame.time.Clock()
 running = True
 dt = 0
-
+mon_image = pygame.image.load("img/brilliant.png").convert()
 BASE = Path(__file__).parent
 
 # --- quadrillage ---
@@ -26,6 +26,7 @@ for y in range(0, hauteur + 1, TAILLE_CASE):    # lignes horizontales
 
 # --- son ---
 meow = pygame.mixer.Sound(BASE / "sounds" / "scratch-cat-meow.mp3")
+rook = pygame.mixer.Sound(BASE / "sounds" / "he-sacrifices-the-rook.mp3")
 
 # --- joueur ---
 player_pos = pygame.Vector2(largeur / 2, hauteur / 2)
@@ -54,14 +55,23 @@ while running:
     screen.blit(rotated, rect)
 
     keys = pygame.key.get_pressed()
-    if keys[pygame.K_w]:
+    if keys[pygame.K_z]:
         player_pos.y -= 300 * dt
+        screen.blit(mon_image, (random.randint(100, 500), random.randint(100, 500)))
+        rook.play()
     if keys[pygame.K_s]:
         player_pos.y += 300 * dt
-    if keys[pygame.K_a]:
+        screen.blit(mon_image, (random.randint(100, 500), random.randint(100, 500)))
+        rook.play()
+    if keys[pygame.K_q]:
         player_pos.x -= 300 * dt
+        screen.blit(mon_image, (random.randint(100, 500), random.randint(100, 500)))
+        rook.play()
     if keys[pygame.K_d]:
         player_pos.x += 300 * dt
+        screen.blit(mon_image, (random.randint(100, 500), random.randint(100, 500)))
+        rook.play()
+
 
     pygame.display.flip()
     dt = clock.tick(60) / 1000
