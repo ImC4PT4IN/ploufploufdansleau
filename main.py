@@ -27,6 +27,7 @@ for y in range(0, hauteur + 1, TAILLE_CASE):    # lignes horizontales
 # --- son ---
 meow = pygame.mixer.Sound(BASE / "sounds" / "scratch-cat-meow.mp3")
 rook = pygame.mixer.Sound(BASE / "sounds" / "he-sacrifices-the-rook.mp3")
+mj = pygame.mixer.Sound(BASE / "sounds" / "surprise.mp3")
 
 # --- joueur ---
 player_pos = pygame.Vector2(largeur / 2, hauteur / 2)
@@ -71,6 +72,8 @@ while running:
         player_pos.x += 300 * dt
         screen.blit(mon_image, (random.randint(100, 500), random.randint(100, 500)))
         rook.play()
+    if keys[pygame.K_k]:
+        mj.play()
 
 
     pygame.display.flip()
