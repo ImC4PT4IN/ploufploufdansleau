@@ -11,7 +11,7 @@ class Bateau:
 
     def toucher(self):
         '''Enlève une case intacte au bateau quand un tir le touche.
-        pre: le tir n'a pas déjà touché cette case (vérifié par le plateau).
+        pre: le tir n'a pas déjà touché cette case (c'est le plateau qui vérifie).
         post: cases_restantes a diminué de 1.'''
         self.cases_restantes -= 1
 

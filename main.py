@@ -95,7 +95,7 @@ def rect_union(j, positions):
 def dessiner_panneau(screen, f, j, cases, tirs, montrer, actif):
     '''Dessine le panneau d'un joueur : titre, compteur, repères, grille, bateaux et tirs.
     pre: screen est la surface d'affichage ; f vient de polices() ; j vaut 0 ou 1 ; cases est un dict (l, c) -> Bateau ; tirs est un set de (l, c) ; montrer et actif sont des booléens.
-    post: le panneau est dessiné sur screen ; les bateaux ne sont visibles que si montrer ou s'ils sont coulés ; contour bleu si actif.'''
+    post: screen contient le panneau ; on voit les bateaux si montrer est vrai ou s'ils sont coulés ; le contour est bleu si actif.'''
     p = rect_panneau(j)
     pygame.draw.rect(screen, PANNEAU, p, border_radius=12)
     pygame.draw.rect(screen, ACCENT if actif else BORD, p, 1, border_radius=12)
@@ -141,7 +141,7 @@ def dessiner_panneau(screen, f, j, cases, tirs, montrer, actif):
 def dessiner_apercu(screen, j, depart, taille, angle, valide):
     '''Dessine l'aperçu du bateau à placer, tourné de angle degrés autour de sa 1re case.
     pre: screen est la surface d'affichage ; j vaut 0 ou 1 ; depart est une case (l, c) de la grille ; taille est un entier > 0 ; angle va de 0 (horizontal) à -90 (vertical) ; valide est un booléen.
-    post: l'aperçu est dessiné sur screen, en bleu si valide sinon en rouge, coupé aux bords de la grille.'''
+    post: screen contient l'aperçu, bleu si valide, rouge sinon, coupé aux bords de la grille.'''
     # pilule dessinée à plat puis tournée autour de la 1re case (angle 0 = horizontal, -90 = vertical)
     couleur = ACCENT if valide else TOUCHE
     w, h = taille * CASE - 12, CASE - 12
@@ -161,14 +161,14 @@ def dessiner_apercu(screen, j, depart, taille, angle, valide):
 def dessiner_survol(screen, j, case):
     '''Encadre la case visée par la souris.
     pre: screen est la surface d'affichage ; j vaut 0 ou 1 ; case est un tuple (l, c) de la grille.
-    post: un contour bleu est dessiné sur la case.'''
+    post: la case a un contour bleu sur screen.'''
     pygame.draw.rect(screen, ACCENT, rect_case(j, *case).inflate(-8, -8), 2, border_radius=6)
 
 
 def dessiner_barre(screen, f, texte, aide):
     '''Dessine la barre d'état en haut de la fenêtre.
     pre: screen est la surface d'affichage ; f vient de polices() ; texte et aide sont des str.
-    post: texte (consigne) et aide (rappel des touches) sont dessinés en haut à gauche.'''
+    post: screen affiche texte (la consigne) et aide (les touches) en haut à gauche.'''
     screen.blit(f["titre"].render(texte, True, TEXTE), (MARGE, 24))
     screen.blit(f["texte"].render(aide, True, TEXTE_2), (MARGE, 60))
 
