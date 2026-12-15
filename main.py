@@ -1,3 +1,6 @@
+import functools
+from pathlib import Path
+
 import pygame
 
 N = 8  # grille 8x8
@@ -32,6 +35,32 @@ RATE = (110, 118, 129)
 DUREE_ROTATION = 0.15  # s, ease-out
 
 FLOTTE = [(5, "porte-avions"), (4, "croiseur"), (3, "contre-torpilleur"), (3, "sous-marin"), (2, "torpilleur")]
+
+# sprites du pack "Sea Warfare Set" de Lowder2 (opengameart.org, domaine public), proue vers le haut
+DOSSIER_IMG = Path(__file__).parent / "img"
+IMAGES = {}
+
+
+def charger_images():
+    '''Charge l'image de chaque bateau de la flotte.
+    pre: pygame.display.set_mode() a été appelé ; img/ contient un png par bateau (porte_avions.png, ...).
+    post: IMAGES associe chaque nom de bateau à sa surface pygame.'''
+    for _, nom in FLOTTE:
+        IMAGES[nom] = pygame.image.load(DOSSIER_IMG / f"{nom.replace('-', '_')}.png").convert_alpha()
+
+
+@functools.cache  # sinon on redimensionne les 10 bateaux à chaque frame
+def sprite(nom, largeur, hauteur, horizontal, coule):
+    '''Prépare l'image d'un bateau à la bonne taille.
+    pre: nom est une clé de IMAGES ; largeur et hauteur sont des entiers > 0 ; horizontal et coule sont des booléens.
+    post: renvoie une surface de largeur x hauteur, tournée si horizontal, assombrie en rouge si coule.'''
+    img = IMAGES[nom]
+    if horizontal:
+        img = pygame.transform.rotate(img, -90)  # proue vers la droite
+    img = pygame.transform.smoothscale(img, (largeur, hauteur))
+    if coule:
+        img.fill((150, 70, 70), special_flags=pygame.BLEND_RGB_MULT)
+    return img
 
 
 def polices():
@@ -124,9 +153,13 @@ def dessiner_panneau(screen, f, j, cases, tirs, montrer, actif):
     # le même bateau est dans toutes ses cases, le set évite de le dessiner 5 fois
     for b in set(cases.values()):
         if montrer or b.est_coule():  # un bateau coulé se voit même chez l'adversaire
-            r = rect_union(j, b.position).inflate(-12, -12)
-            # rayon = moitié du petit côté, ça fait une pilule
-            pygame.draw.rect(screen, COULE if b.est_coule() else COQUE, r, border_radius=min(r.size) // 2)
+            if b.nom in IMAGES:
+                r = rect_union(j, b.position).inflate(-6, -6)
+                horizontal = b.position[0][0] == b.position[-1][0]  # même ligne = horizontal
+                screen.blit(sprite(b.nom, r.w, r.h, horizontal, b.est_coule()), r)
+            else:  # bateau sans nom : on garde la pilule grise
+                r = rect_union(j, b.position).inflate(-12, -12)
+                pygame.draw.rect(screen, COULE if b.est_coule() else COQUE, r, border_radius=min(r.size) // 2)
 
     for l, c in tirs:
         r = rect_case(j, l, c)
@@ -180,6 +213,7 @@ if __name__ == "__main__":
     screen = pygame.display.set_mode((LARGEUR, HAUTEUR))
     pygame.display.set_caption("Plouf plouf")
     f = polices()
+    charger_images()
     clock = pygame.time.Clock()
 
     # shortcut: dicos à la place de Plateau (vide pour l'instant), à remplacer par plateau.cases / plateau.tirs
@@ -215,7 +249,7 @@ if __name__ == "__main__":
                 angle_depart, angle_cible, t_rot = angle, 0 if horizontal else -90, 0.0
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if phase == "placement" and valide:
-                    b = Bateau(taille, pos)
+                    b = Bateau(taille, pos, nom)
                     moi["flotte"].append(b)
                     for case in pos:
                         moi["cases"][case] = b
