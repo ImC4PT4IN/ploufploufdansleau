@@ -1,3 +1,4 @@
+from bateau import Bateau
 class Joueur:
     def __init__ (self):
         '''Méthode constructeur pour la classe Joueur'''
@@ -11,7 +12,11 @@ class Joueur:
         post: renvoie True si tous les bateaux du joueur sont coulés
         ex: >>>J1.a_perdu()
         >>>True'''
-        if :
+        compteur = 0
+        for i in range(len(self.liste_bateaux)):
+            if self.liste_bateaux[i].est_coule == True:
+                compteur = compteur + 1
+        if compteur == len(self.liste_bateaux):
             return True
         return False
 
