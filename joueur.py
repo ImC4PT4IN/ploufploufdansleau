@@ -1,13 +1,17 @@
 class Joueur:
     def __init__ (self):
+        '''Méthode constructeur pour la classe Joueur'''
         self.liste_bateaux = []
-        self.liste_pas_coules = []
+
         self.plateau = None
 
-    def a_gagne(self):
+    def a_perdu(self):
         '''Cette méthode vérifie si ce joueur a tous ses bateaux coulés
-        ex: >>> '''
-        if self.liste_pas_coules == []:
+        pre: self est une instance de la classe joueur
+        post: renvoie True si tous les bateaux du joueur sont coulés
+        ex: >>>J1.a_perdu()
+        >>>True'''
+        if :
             return True
         return False
 
@@ -18,6 +22,7 @@ class Joueur:
         return self.liste_bateaux
 
     def set_bateaux(self, set_list):
+        '''Définit la liste des bateaux à une liste définie'''
             self.liste_bateaux = set_list
 
     def set_plateau(self, plateau):
