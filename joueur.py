@@ -3,7 +3,6 @@ class Joueur:
     def __init__ (self):
         '''Méthode constructeur pour la classe Joueur'''
         self.liste_bateaux = []
-
         self.plateau = None
 
     def a_perdu(self):
@@ -22,13 +21,19 @@ class Joueur:
 
     def get_bateaux(self):
         '''Cette méthode renvoie la liste des bateaux d'un joueur
+        pre: une instance de la classe joueur
+        post: renvoie une liste contenant des instances de la classe Bateau
         ex >>> J1.get_bateaux()
         >>>[Bateau1,Bateau2]'''
         return self.liste_bateaux
 
     def set_bateaux(self, set_list):
-        '''Définit la liste des bateaux à une liste définie'''
-            self.liste_bateaux = set_list
+        '''Définit la liste des bateaux à une liste définie
+        pre: instance de la classe joueur et liste de bateaux ou vide
+        post: ne renvoie rien, modifie seulement l'attribut liste_bateaux
+        ex: >>>J1.set_bateux([])
+        >>>'''
+        self.liste_bateaux = set_list
 
     def set_plateau(self, plateau):
          self.plateau = plateau
@@ -39,3 +44,9 @@ class Joueur:
           >>>Plateau_joueur1'''
          return self.plateau
 
+    def attaque(self, Joueur):
+        '''Cette methode modifie l'état d'une case en touchée et demande au plateau si un bateau est présent sur ces cases
+        dans ce cas il lui enlève un point de vie.
+        pre: les instances de deux joueurs, l'instance de la classe plateau de l'adversaire, les intances de la classe bateau de l'adversaire 
+        post: renvoie touché, coulé, ou dans l'eau
+        ex: '''
