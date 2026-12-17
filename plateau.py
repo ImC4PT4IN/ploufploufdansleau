@@ -1,2 +1,2 @@
-def test
-    return none
+def test():
+    return None
