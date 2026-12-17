@@ -44,10 +44,19 @@ class Joueur:
           >>>Plateau_joueur1'''
          return self.plateau
 
-    def attaque(self, Joueur):
+    def attaque(self, Joueur, case):
         '''Cette methode modifie l'état d'une case en touchée et demande au plateau si un bateau est présent sur ces cases
         dans ce cas il lui enlève un point de vie.
         pre: les instances de deux joueurs, l'instance de la classe plateau de l'adversaire, les intances de la classe bateau de l'adversaire 
         post: renvoie touché, coulé, ou dans l'eau
         ex: >>>J1.attaque(J2)
         >>>"Coulé !"'''
+        if case[0]==True:
+            return("Case déjà attaquée")
+        elif case[1]==True:
+            case[0]= True
+            case[2].cases_restantes = case[2].cases_restantes - 1
+            return("Touché")
+        else:
+            case[0]=True
+            return("A l'eau")
