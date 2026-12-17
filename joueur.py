@@ -49,4 +49,5 @@ class Joueur:
         dans ce cas il lui enlève un point de vie.
         pre: les instances de deux joueurs, l'instance de la classe plateau de l'adversaire, les intances de la classe bateau de l'adversaire 
         post: renvoie touché, coulé, ou dans l'eau
-        ex: '''
+        ex: >>>J1.attaque(J2)
+        >>>"Coulé !"'''
